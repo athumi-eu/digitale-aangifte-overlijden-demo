@@ -1,6 +1,5 @@
 import {getAxios} from './axios';
 import {describe, expect, test} from "vitest";
-import * as process from "node:process";
 
 describe('ophalen van dossiers met queryparameters api', () => {
     test('Oproepen met kbonummer ', async () => {

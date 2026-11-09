@@ -7,6 +7,7 @@ import * as process from "node:process";
 const TARGET = process.env.TARGET;
 const KBONUMMER = process.env.KBONUMMER
 
+// @ts-ignore
 let authToken = await axios.post(process.env.TOKEN_URL, {
         grant_type: 'client_credentials',
         scope: ['elys_depzorg'],
