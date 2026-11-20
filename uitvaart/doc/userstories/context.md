@@ -39,4 +39,4 @@ Een dossier kan bij de uitvaart volgende statussen doorlopen.
 
 Ter info, het dossier doorloopt aparte statussen bij het lokaal bestuur:
 
-![dossier statussen lb](../../../static/statussen-dossier-lb.png)
+![dossier statussen lb](../../../static/statussen-dossier-lb.jpg)
