@@ -37,6 +37,9 @@
 
             <div class="label">Verwerkingstermijn</div>
             <div class="bottom-spacing"  th:text="${inlichtingenfiche?.verwerkingstermijn?.type ?: 'STANDAAARD'}"></div>
+
+            <div class="label">Schenking lichaam aan de wetenschap</div>
+            <div class="bottom-spacing"  th:text="${inlichtingenfiche?.schenkingLichaamAanWetenschap == null ? '/' : (inlichtingenfiche?.schenkingLichaamAanWetenschap ? 'Ja' : 'Nee')}"></div>
         </div>
         <!--        BESTEMMING AS -->
         <div class="grid-column" th:if="${inlichtingenfiche?.crematie() != null}">

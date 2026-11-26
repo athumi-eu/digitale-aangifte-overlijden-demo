@@ -11,7 +11,8 @@ public record InlichtingenficheJSON(
     BegraafplaatsJSON begraafplaats,
     CrematieJSON crematie,
     AsWettelijkePartnerJSON asWettelijkePartner,
-    InformatieAkteLevenloosKindJSON informatieAkteLevenloosKind
+    InformatieAkteLevenloosKindJSON informatieAkteLevenloosKind,
+    Boolean schenkingLichaamAanWetenschap
 ) {
 
 
