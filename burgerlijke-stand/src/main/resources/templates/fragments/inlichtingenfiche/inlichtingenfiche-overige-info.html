@@ -20,6 +20,8 @@
                 <div class="bottom-spacing"  th:text="${inlichtingenfiche?.informatieAkteLevenloosKind?.vaderOfMeemoeder?.voornaam ?: '/'}"></div>
                 <div class="label">naam</div>
                 <div class="bottom-spacing"  th:text="${inlichtingenfiche?.informatieAkteLevenloosKind?.vaderOfMeemoeder?.naam ?: '/'}"></div>
+                <div class="label">Geslacht</div>
+                <div class="bottom-spacing"  th:text="${inlichtingenfiche?.informatieAkteLevenloosKind?.vaderOfMeemoeder?.geslacht ?: '/'}"></div>
                 <div class="label">Geboortedatum</div>
                 <div class="bottom-spacing"  th:text="${inlichtingenfiche?.informatieAkteLevenloosKind?.vaderOfMeemoeder?.parsedGeboorteDatum() ?: '/'}"></div>
                 <div class="label">Geboorteplaats</div>

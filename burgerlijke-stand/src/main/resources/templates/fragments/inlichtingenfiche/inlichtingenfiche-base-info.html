@@ -4,6 +4,8 @@
 
 <div th:if="${inlichtingenfiche != null}" th:fragment="inlichtingenfiche(inlichtingenfiche)">
     <h2>Inlichtingenfiche uitvaart - Aanvraag toestemming begrafenis / crematie</h2>
+    <div class="label">Type inlichtingenfiche</div>
+    <div class="bottom-spacing" th:text="${inlichtingenfiche?.type ?: '/'}"></div>
     <div class="label">Inlichtingenfiche aangemaakt op</div>
     <div class="bottom-spacing" id="inlichtingenfiche?.aanmaakDatum" th:text="${#temporals.format(inlichtingenfiche?.aanmaakDatum, 'dd/MM/yyyy HH:mm')}"></div>
     <div th:if="${inlichtingenfiche?.wijzigingDatum() != null}">
