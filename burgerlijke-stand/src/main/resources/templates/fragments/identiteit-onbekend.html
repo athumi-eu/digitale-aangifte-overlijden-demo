@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<div th:fragment="identiteit-onbekend(dossier)" class="grid-column">
+    <h3>Identiteit</h3>
+    <div class="label">Identiteit onbekend</div>
+    <div class="bottom-spacing" th:text="${dossier.vaststellingGegevens()?.identiteitOnbekendTekst() ?: '/'}"></div>
+    <div class="label">Beschrijving overledene</div>
+    <div class="bottom-spacing" th:text="${dossier.vaststellingGegevens()?.beschrijvingOverledene() ?: '/'}"></div>
+    <div class="label">Beschrijving vindplaats</div>
+    <div class="bottom-spacing" th:text="${dossier.vaststellingGegevens()?.beschrijvingVindplaats() ?: '/'}"></div>
+</div>
+</html>

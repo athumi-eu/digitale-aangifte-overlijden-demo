@@ -101,6 +101,18 @@
             </div>
         </div>
         </br>
+        <div>
+            <label>Identiteit</label>
+            <div>
+                <input type="radio" id="identiteitOnbekendMNU" name="identiteitOnbekend" value="Maakt niet uit" checked>
+                <label for="identiteitOnbekendMNU">Maakt niet uit</label><br>
+                <input type="radio" id="identiteitOnbekendJa" name="identiteitOnbekend" value="Ja">
+                <label for="identiteitOnbekendJa">Onbekend</label><br>
+                <input type="radio" id="identiteitOnbekendNee" name="identiteitOnbekend" value="Nee">
+                <label for="identiteitOnbekendNee">Gekend</label>
+            </div>
+        </div>
+        </br>
     </div>
 
 </div>
@@ -167,6 +179,8 @@
         const inlichtingenNee = document.getElementById('inlichtingenNee').checked
         const toestemmingJa = document.getElementById('toestemmingJa').checked
         const toestemmingNee = document.getElementById('toestemmingNee').checked
+        const identiteitOnbekendJa = document.getElementById('identiteitOnbekendJa').checked
+        const identiteitOnbekendNee = document.getElementById('identiteitOnbekendNee').checked
 
         var params = new URLSearchParams(location.search);
         params.set('kbonummer', kbonummer);
@@ -219,6 +233,14 @@
             params.set('heeftToestemming', "false");
         } else {
             params.delete('heeftToestemming');
+        }
+
+        if (!!identiteitOnbekendJa) {
+            params.set('isIdentiteitOnbekend', "true");
+        } else if (!!identiteitOnbekendNee) {
+            params.set('isIdentiteitOnbekend', "false");
+        } else {
+            params.delete('isIdentiteitOnbekend');
         }
 
         window.location.search = params.toString();
@@ -276,6 +298,14 @@
             document.getElementById('inlichtingenJa').checked = true;
         } else {
             document.getElementById('inlichtingenNee').checked = true;
+        }
+
+        if (params.get("isIdentiteitOnbekend") === undefined || params.get("isIdentiteitOnbekend") === null) {
+            document.getElementById('identiteitOnbekendMNU').checked = true;
+        } else if (params.get("isIdentiteitOnbekend") === 'true') {
+            document.getElementById('identiteitOnbekendJa').checked = true;
+        } else {
+            document.getElementById('identiteitOnbekendNee').checked = true;
         }
 
         return params;

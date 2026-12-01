@@ -6,6 +6,7 @@
         <h2>Gegevens uit de vaststelling</h2>
         <div class="grid-container-5">
             <div th:replace="~{fragments/overledene-ouder-dan-1-jaar :: overledene-ouder-dan-1-jaar(dossier=${dossier}, parsedDetail=${parsedDetail})}"></div>
+            <div th:replace="~{fragments/identiteit-onbekend :: identiteit-onbekend(dossier=${dossier})}"></div>
             <div th:replace="~{fragments/details-overlijden.html :: details-overlijden(parsedDetail=${parsedDetail.detailsOverlijden()})}"></div>
             <div th:replace="~{fragments/details-geboorte.html :: details-geboorte(parsedDetail=${parsedDetail.geboorteDetails()})}"></div>
             <div th:replace="~{fragments/bijkomend-medisch-attest.html :: bijkomend-medisch-attest(parsedDetail=${parsedDetail})}"></div>

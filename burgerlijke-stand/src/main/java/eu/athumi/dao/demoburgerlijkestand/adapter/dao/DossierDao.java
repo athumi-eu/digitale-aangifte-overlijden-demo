@@ -70,6 +70,7 @@ public class DossierDao {
                                       @RequestParam(required = false) Boolean heeftNationaleOverlijdensakte,
                                       @RequestParam(required = false) Boolean heeftInlichtingenfiche,
                                       @RequestParam(required = false) Boolean heeftToestemming,
+                                      @RequestParam(required = false) Boolean isIdentiteitOnbekend,
                                       @RequestParam(required = false) String postcodes,
                                       HttpEntity<Object> httpEntity) {
         var postcode = ofNullable(postcodes).map(p -> p.split(",")).map(List::of).orElse(List.of());
@@ -83,6 +84,7 @@ public class DossierDao {
                 .queryParamIfPresent("heeftNationaleOverlijdensakte", ofNullable(heeftNationaleOverlijdensakte))
                 .queryParamIfPresent("heeftInlichtingenfiche", ofNullable(heeftInlichtingenfiche))
                 .queryParamIfPresent("heeftToestemming", ofNullable(heeftToestemming))
+                .queryParamIfPresent("isIdentiteitOnbekend", ofNullable(isIdentiteitOnbekend))
                 .queryParam("postcode", postcode)
                 .build().getQuery();
 
