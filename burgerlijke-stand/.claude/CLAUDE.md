@@ -66,7 +66,7 @@ Two auth methods are supported, set per environment via `security-method`:
 
 ### Controllers (adapter/dao layer)
 
-- **`DossierDao`** — dossier list, detail, afsluiten/heropen/verwijderen/aanvullen/SEG/wijzig-plaats-overlijden/ontkoppel
+- **`DossierDao`** — dossier list, detail, afsluiten/heropen/verwijderen/aanvullen/SEG/wijzig-plaats-overlijden/ontkoppel/wijzigingsaanvragen (change requests) aanvaarden
 - **`VerslagDao`** — verslagen-beedigd-arts list, detail, koppel/ontkoppel/verwijder
 - **`FileDao`** — upload/download of aktes, toestemmingen, documenten
 - **`BegraafplaatsReservatiesDao`** — cemetery reservation handling
@@ -83,7 +83,7 @@ The `VaststellingType` on the dossier determines which path is taken in `Dossier
 
 ### JSON DTOs
 
-All API request/response shapes live under `adapter/dao/json/`. Packages group by domain area: `aanvulling`, `begraafplaats`, `inlichtingenfiche`, `medischverslag`, `moeder`, `overlijden`, `plaats`, `socioeconomische`, `statistischegegevens`, `verslag`, `historiek`, `laatsteWilsbeschikking`.
+All API request/response shapes live under `adapter/dao/json/`. Packages group by domain area: `aanvulling`, `begraafplaats`, `inlichtingenfiche`, `medischverslag`, `moeder`, `overlijden`, `plaats`, `socioeconomische`, `statistischegegevens`, `verslag`, `historiek`, `laatsteWilsbeschikking`, `wijzigingsaanvraag`.
 
 The base class `JSON` and Jackson is configured globally in `application.yml` (field visibility, constructor-detector, timezone).
 

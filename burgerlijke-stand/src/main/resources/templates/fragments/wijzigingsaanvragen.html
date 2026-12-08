@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><title></title></head>
+<body>
+<div th:fragment="wijzigingsaanvragen(id, wijzigingsaanvragen)">
+    <h2>Wijzigingsaanvragen arts</h2>
+    <section class="grid-column">
+        <div th:if="${#lists.isEmpty(wijzigingsaanvragen)}">Geen wijzigingsaanvragen</div>
+        <table th:unless="${#lists.isEmpty(wijzigingsaanvragen)}">
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Oude waarde</th>
+                <th>Toelichting arts</th>
+                <th>Ingediend door</th>
+                <th>Ingediend op</th>
+                <th>Aanvaard op</th>
+                <th>Boodschap lokaal bestuur</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="aanvraag : ${wijzigingsaanvragen}">
+                <td th:text="${aanvraag.type()?.omschrijving}"></td>
+                <td th:text="${aanvraag.status()?.omschrijving}"></td>
+                <td>
+                    <span th:if="${aanvraag.oldValue()?.dateTime() != null}"
+                          th:text="${#temporals.format(aanvraag.oldValue().dateTime(), 'dd/MM/yyyy HH:mm')}"></span>
+                    <div th:with="plaats=${aanvraag.oldValue()?.placeOfDeath()}" th:if="${plaats != null}">
+                        <div th:if="${plaats.type()}" th:text="${plaats.type()}"></div>
+                        <div th:if="${plaats.descriptionText()}" th:text="${plaats.descriptionText()}"></div>
+                        <div th:if="${plaats.address()}" th:text="${plaats.address().formatted()}"></div>
+                    </div>
+                </td>
+                <td th:text="${aanvraag.explanation()}"></td>
+                <td th:text="${aanvraag.submittedBy()?.firstName() + ' ' + aanvraag.submittedBy()?.lastName() + ' (' + aanvraag.submittedBy()?.nihiiNumber() + ')'}"></td>
+                <td th:text="${#temporals.format(aanvraag.submittedOn(), 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${aanvraag.acceptedOn() != null ? #temporals.format(aanvraag.acceptedOn(), 'dd/MM/yyyy HH:mm') : ''}"></td>
+                <td th:text="${aanvraag.acceptanceMessage()}"></td>
+                <td>
+                    <div th:if="${aanvraag.isOpen()}">
+                        <label>
+                            Boodschap (optioneel)
+                            <input type="text" th:id="'wijzigingsaanvraag-boodschap-' + ${aanvraag.id()}"/>
+                        </label>
+                        <button th:onclick="aanvaardWijzigingsaanvraag([[${id}]], [[${aanvraag.id()}]], [[${@globalVariables.frontedBaseUrl}]]);">
+                            Aanvaard
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <span id="wijzigingsaanvraag-error" class="error"></span>
+    </section>
+
+    <script>
+        function aanvaardWijzigingsaanvraag(dossierId, wijzigingsaanvraagId, frontendBaseUrl) {
+            const message = document.getElementById("wijzigingsaanvraag-boodschap-" + wijzigingsaanvraagId)?.value;
+            fetch(frontendBaseUrl + '/dossier/' + dossierId + '/wijzigingsaanvragen/' + wijzigingsaanvraagId + '/aanvaarden', {
+                method: "post",
+                body: message ? message : undefined
+            }).then(async response => {
+                if (response.status === 400) {
+                    document.getElementById("wijzigingsaanvraag-error").style.display = "block";
+                    document.getElementById("wijzigingsaanvraag-error").innerText = await response.text();
+                } else {
+                    window.location.reload();
+                }
+            });
+        }
+    </script>
+</div>
+</body>
+</html>

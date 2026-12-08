@@ -11,6 +11,8 @@ import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.laatsteWilsbeschikkin
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.socioeconomische.SEGLB;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.statistischegegevens.StatistischeGegevensJSON;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.verslag.VerslagBeedigdArtsJSON;
+import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.wijzigingsaanvraag.AcceptChangeRequestJSON;
+import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.wijzigingsaanvraag.ChangeRequestJSON;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.parsing.*;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.parsing.statistischegegevens.StatistischeGegevensParserOuderDanEenJaar;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.parsing.statistischegegevens.jongerdaneenjaar.StatistischeGegevensParserJongerDanEenJaar;
@@ -33,6 +35,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 import static java.util.Optional.ofNullable;
 
@@ -138,6 +141,7 @@ public class DossierDao {
             var laatsteWilsbeschikking = ofNullable(dossier.laatsteWilsbeschikkingURI()).map((URI laatsteWilsbeschikkingURI) -> getLaatsteWilsbeschikking(laatsteWilsbeschikkingURI, kbonummer)).orElse(null);
             var laatsteWilsbeschikkingAndereBron = ofNullable(dossier.andereLaatsteWilsbeschikkingUri()).map((URI andereLaatsteWilsbeschikkingUri) -> getLaatsteWilsbeschikkingAndereBron(andereLaatsteWilsbeschikkingUri, kbonummer)).orElse(null);
             var statistischeGegevens = getStatistischeGegevens(kbonummer, dossier.id());
+            var wijzigingsaanvragen = getWijzigingsaanvragen(kbonummer, dossier.id());
 
             model.addAttribute("ficheDocumenten", new FicheDocumentenParser(dossier));
             model.addAttribute("dossier", dossier);
@@ -145,6 +149,7 @@ public class DossierDao {
             model.addAttribute("kbonummer", kbonummer);
             model.addAttribute("laatsteWilsbeschikking", laatsteWilsbeschikking);
             model.addAttribute("laatsteWilsbeschikkingAndereBron", laatsteWilsbeschikkingAndereBron);
+            model.addAttribute("wijzigingsaanvragen", wijzigingsaanvragen);
             if (Objects.equals(VaststellingType.OVERLIJDEN_PERSOON_OUDER_DAN_1_JAAR, dossier.vaststellingType())) {
                 model.addAttribute("statistischeGegevens", new StatistischeGegevensParserOuderDanEenJaar(statistischeGegevens));
                 model.addAttribute("parsedDetail", new OuderDanEenJaarParser(dossier));
@@ -243,6 +248,33 @@ public class DossierDao {
                 .uri(daoServiceUrl + "/burgerlijke-stand/v1/dossiers/{dossiernummer}/statistische-gegevens", dossiernummer)
                 .retrieve()
                 .body(StatistischeGegevensJSON.class);
+    }
+
+    public List<ChangeRequestJSON> getWijzigingsaanvragen(String kbonummer, String dossiernummer) {
+        List<ChangeRequestJSON> wijzigingsaanvragen = securedWebClient.getRestClient(kbonummer)
+                .get()
+                .uri(daoServiceUrl + "/burgerlijke-stand/v1/dossiers/{dossiernummer}/change-requests", dossiernummer)
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ChangeRequestJSON>>() {
+                });
+        return ofNullable(wijzigingsaanvragen).orElse(List.of());
+    }
+
+    @PostMapping(path = "/dossier/{id}/wijzigingsaanvragen/{wijzigingsaanvraagId}/aanvaarden")
+    @ResponseBody
+    public ResponseEntity<String> aanvaardWijzigingsaanvraag(@PathVariable String id, @PathVariable UUID wijzigingsaanvraagId, @RequestBody(required = false) @Nullable String message, @SessionAttribute String kbonummer) {
+        try {
+            securedWebClient.getRestClient(kbonummer)
+                    .post()
+                    .uri(daoServiceUrl + "/burgerlijke-stand/v1/dossiers/{id}/change-requests/{wijzigingsaanvraagId}/accept", id, wijzigingsaanvraagId)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(new AcceptChangeRequestJSON(message == null || message.isBlank() ? null : message))
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+        return ResponseEntity.ok("Ok");
     }
 
     @PostMapping(path = "/dossier/{id}/afsluiten")

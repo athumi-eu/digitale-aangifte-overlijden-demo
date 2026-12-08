@@ -32,6 +32,8 @@
         </section>
     </div>
 
+    <div th:replace="~{fragments/wijzigingsaanvragen.html :: wijzigingsaanvragen(id=${dossier.id()}, wijzigingsaanvragen=${wijzigingsaanvragen})}"></div>
+
     <div th:replace="~{fragments/inlichtingenfiche/inlichtingenfiche.html :: inlichtingenfiche(inlichtingenfiche=${dossier.inlichtingenfiche()})}"></div>
 
     <div th:replace="~{fragments/aanvullende-gegevens.html :: aanvullende-gegevens(id=${dossier.id()},aanvulling=${parsedDetail.aanvulling()})}"></div>
