@@ -25,6 +25,9 @@ public record DossierBurgerlijkeStandJSON(
         URI verslagDetailURL,
         VaststellingType vaststellingType,
         VaststellingGegevensJSON vaststellingGegevens,
+        Boolean isIdentiteitOnbekend,
+        String beschrijvingOverledene,
+        String beschrijvingVindplaats,
         String naam,
         String voornaam,
         Geslacht geslacht,
@@ -80,6 +83,13 @@ public record DossierBurgerlijkeStandJSON(
 
     public String parsedlaatsteWilsbeschikkingGearchiveerdOp() {
         return parseLocalDateTime(laatsteWilsbeschikkingGearchiveerdOp);
+    }
+
+    public String identiteitOnbekendTekst() {
+        if (isIdentiteitOnbekend == null) {
+            return "/";
+        }
+        return isIdentiteitOnbekend ? "Onbekend" : "Gekend";
     }
 
     public boolean hasStatus(String status) {

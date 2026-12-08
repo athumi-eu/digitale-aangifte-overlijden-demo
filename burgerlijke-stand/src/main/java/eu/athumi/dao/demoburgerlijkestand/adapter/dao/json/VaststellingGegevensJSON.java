@@ -4,15 +4,6 @@ public record VaststellingGegevensJSON(
         String naam,
         String voornaam,
         Geslacht geslacht,
-        String rijksregisternummer,
-        Boolean isIdentiteitOnbekend,
-        String beschrijvingOverledene,
-        String beschrijvingVindplaats
+        String rijksregisternummer
 ) {
-    public String identiteitOnbekendTekst() {
-        if (isIdentiteitOnbekend == null) {
-            return "/";
-        }
-        return isIdentiteitOnbekend ? "Onbekend" : "Gekend";
-    }
 }
