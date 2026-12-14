@@ -1,6 +1,7 @@
 package eu.athumi.dao.demoburgerlijkestand.adapter.dao.json;
 
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.aanvulling.DossierAanvullingJSON;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.historiek.DossierGebeurtenis;
 import eu.athumi.dao.demoburgerlijkestand.adapter.dao.json.inlichtingenfiche.InlichtingenficheJSON;
@@ -50,6 +51,8 @@ public record DossierBurgerlijkeStandJSON(
         List<DossierGebeurtenis> historiek,
         URI laatsteWilsbeschikkingURI,
         URI andereLaatsteWilsbeschikkingUri,
+        LocalDateTime laatsteWijziging,
+        LocalDateTime laatsteWijzigingArts,
         LocalDateTime laatsteBevragingRijksregister,
         LocalDateTime laatsteWilsbeschikkingGearchiveerdOp,
         String redenAfsluiting,
@@ -75,6 +78,14 @@ public record DossierBurgerlijkeStandJSON(
 
     public String parsedIngediendOp() {
         return parseLocalDateTime(ingediendOp);
+    }
+
+    public String parsedLaatsteWijziging() {
+        return parseLocalDateTime(laatsteWijziging);
+    }
+
+    public String parsedLaatsteWijzigingArts() {
+        return parseLocalDateTime(laatsteWijzigingArts);
     }
 
     public String parsedLaatsteBevragingRijksregister() {

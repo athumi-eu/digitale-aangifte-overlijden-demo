@@ -14,6 +14,16 @@
         <div class="bottom-spacing" th:text="${dossier.parsedHeropendOp()}"></div>
         <div class="label">Verwijderd op</div>
         <div class="bottom-spacing" th:text="${dossier.parsedVerwijderdOp()}"></div>
+        <div class="label">Laatste wijziging</div>
+        <div class="bottom-spacing" th:text="${dossier.parsedLaatsteWijziging()}"></div>
+        <div class="label">Laatste wijzigingsaanvraag arts</div>
+        <div class="bottom-spacing" th:text="${dossier.parsedLaatsteWijzigingArts()}"></div>
+        <div th:if="${dossier.vaststellingGegevens() != null}">
+            <div class="label">Oorspronkelijk tijdstip overlijden (arts)</div>
+            <div class="bottom-spacing" th:text="${dossier.vaststellingGegevens().parsedTijdstipOverlijden()}"></div>
+            <div class="label">Oorspronkelijk tijdstip vaststelling (arts)</div>
+            <div class="bottom-spacing" th:text="${dossier.vaststellingGegevens().parsedTijdstipVaststelling()}"></div>
+        </div>
 
         <div th:if="${!dossier.hasStatus('VERWIJDERD') && !dossier.hasStatus('BEHANDELD')}" style="margin-bottom: 1rem">
             <div th:replace="~{fragments/afsluiten.html :: afsluiten(id=${dossier.id()})}"></div>

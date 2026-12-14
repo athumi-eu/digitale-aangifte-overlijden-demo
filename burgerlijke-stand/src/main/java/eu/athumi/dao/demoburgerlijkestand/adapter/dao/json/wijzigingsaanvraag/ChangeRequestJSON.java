@@ -17,6 +17,7 @@ public record ChangeRequestJSON(
         LocalDateTime submittedOn,
         LocalDateTime modifiedOn,
         ChangeRequestOldValueJSON oldValue,
+        ChangeRequestNewValueJSON newValue,
         LocalDateTime acceptedOn,
         String acceptanceMessage
 ) {

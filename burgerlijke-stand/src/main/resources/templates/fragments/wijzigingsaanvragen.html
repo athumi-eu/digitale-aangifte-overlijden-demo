@@ -12,6 +12,7 @@
                 <th>Type</th>
                 <th>Status</th>
                 <th>Oude waarde</th>
+                <th>Nieuwe waarde</th>
                 <th>Toelichting arts</th>
                 <th>Ingediend door</th>
                 <th>Ingediend op</th>
@@ -24,15 +25,8 @@
             <tr th:each="aanvraag : ${wijzigingsaanvragen}">
                 <td th:text="${aanvraag.type()?.omschrijving}"></td>
                 <td th:text="${aanvraag.status()?.omschrijving}"></td>
-                <td>
-                    <span th:if="${aanvraag.oldValue()?.dateTime() != null}"
-                          th:text="${#temporals.format(aanvraag.oldValue().dateTime(), 'dd/MM/yyyy HH:mm')}"></span>
-                    <div th:with="plaats=${aanvraag.oldValue()?.placeOfDeath()}" th:if="${plaats != null}">
-                        <div th:if="${plaats.type()}" th:text="${plaats.type()}"></div>
-                        <div th:if="${plaats.descriptionText()}" th:text="${plaats.descriptionText()}"></div>
-                        <div th:if="${plaats.address()}" th:text="${plaats.address().formatted()}"></div>
-                    </div>
-                </td>
+                <td th:replace="~{this :: waarde(waarde=${aanvraag.oldValue()})}"></td>
+                <td th:replace="~{this :: waarde(waarde=${aanvraag.newValue()})}"></td>
                 <td th:text="${aanvraag.explanation()}"></td>
                 <td th:text="${aanvraag.submittedBy()?.firstName() + ' ' + aanvraag.submittedBy()?.lastName() + ' (' + aanvraag.submittedBy()?.nihiiNumber() + ')'}"></td>
                 <td th:text="${#temporals.format(aanvraag.submittedOn(), 'dd/MM/yyyy HH:mm')}"></td>
@@ -54,6 +48,16 @@
         </table>
         <span id="wijzigingsaanvraag-error" class="error"></span>
     </section>
+
+    <td th:fragment="waarde(waarde)">
+        <span th:if="${waarde?.dateTime() != null}"
+              th:text="${#temporals.format(waarde.dateTime(), 'dd/MM/yyyy HH:mm')}"></span>
+        <div th:with="plaats=${waarde?.placeOfDeath()}" th:if="${plaats != null}">
+            <div th:if="${plaats.type()}" th:text="${plaats.type()}"></div>
+            <div th:if="${plaats.descriptionText()}" th:text="${plaats.descriptionText()}"></div>
+            <div th:if="${plaats.address()}" th:text="${plaats.address().formatted()}"></div>
+        </div>
+    </td>
 
     <script>
         function aanvaardWijzigingsaanvraag(dossierId, wijzigingsaanvraagId, frontendBaseUrl) {
