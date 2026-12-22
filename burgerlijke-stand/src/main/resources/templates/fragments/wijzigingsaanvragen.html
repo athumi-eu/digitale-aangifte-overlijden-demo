@@ -36,8 +36,7 @@
                     <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.acceptanceMessage()}"></td>
                     <td th:if="${rij.first}" th:rowspan="${rij.size}">
                         <a th:if="${aanvraag.heeftAttest()}"
-                           th:href="@{/dossier/{id}/wijzigingsaanvragen/{aanvraagId}/attest(id=${id},aanvraagId=${aanvraag.id()})}"
-                           target="_blank">Download attest</a>
+                           th:href="@{dossier/{id}/wijzigingsaanvragen/{aanvraagId}/attest(id=${id},aanvraagId=${aanvraag.id()})}">Download attest</a>
                         <div th:if="${aanvraag.isOpen()}">
                             <label>
                                 Boodschap (optioneel)
