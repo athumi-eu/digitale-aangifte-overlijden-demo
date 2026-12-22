@@ -9,41 +9,47 @@
         <table th:unless="${#lists.isEmpty(wijzigingsaanvragen)}">
             <thead>
             <tr>
-                <th>Type</th>
+                <th>Ingediend op</th>
+                <th>Ingediend door</th>
                 <th>Status</th>
+                <th>Wijziging</th>
                 <th>Oude waarde</th>
                 <th>Nieuwe waarde</th>
                 <th>Toelichting arts</th>
-                <th>Ingediend door</th>
-                <th>Ingediend op</th>
                 <th>Aanvaard op</th>
                 <th>Boodschap lokaal bestuur</th>
                 <th></th>
             </tr>
             </thead>
             <tbody>
-            <tr th:each="aanvraag : ${wijzigingsaanvragen}">
-                <td th:text="${aanvraag.type()?.omschrijving}"></td>
-                <td th:text="${aanvraag.status()?.omschrijving}"></td>
-                <td th:replace="~{this :: waarde(waarde=${aanvraag.oldValue()})}"></td>
-                <td th:replace="~{this :: waarde(waarde=${aanvraag.newValue()})}"></td>
-                <td th:text="${aanvraag.explanation()}"></td>
-                <td th:text="${aanvraag.submittedBy()?.firstName() + ' ' + aanvraag.submittedBy()?.lastName() + ' (' + aanvraag.submittedBy()?.nihiiNumber() + ')'}"></td>
-                <td th:text="${#temporals.format(aanvraag.submittedOn(), 'dd/MM/yyyy HH:mm')}"></td>
-                <td th:text="${aanvraag.acceptedOn() != null ? #temporals.format(aanvraag.acceptedOn(), 'dd/MM/yyyy HH:mm') : ''}"></td>
-                <td th:text="${aanvraag.acceptanceMessage()}"></td>
-                <td>
-                    <div th:if="${aanvraag.isOpen()}">
-                        <label>
-                            Boodschap (optioneel)
-                            <input type="text" th:id="'wijzigingsaanvraag-boodschap-' + ${aanvraag.id()}"/>
-                        </label>
-                        <button th:onclick="aanvaardWijzigingsaanvraag([[${id}]], [[${aanvraag.id()}]], [[${@globalVariables.frontedBaseUrl}]]);">
-                            Aanvaard
-                        </button>
-                    </div>
-                </td>
-            </tr>
+            <!--/* Eén rij per wijziging; de gegevens van de aanvraag staan er één keer, over al haar wijzigingen heen. */-->
+            <th:block th:each="aanvraag : ${wijzigingsaanvragen}">
+                <tr th:each="wijziging, rij : ${aanvraag.changes()}">
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${#temporals.format(aanvraag.submittedOn(), 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.submittedBy()?.firstName() + ' ' + aanvraag.submittedBy()?.lastName() + ' (' + aanvraag.submittedBy()?.nihiiNumber() + ')'}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.status()?.omschrijving}"></td>
+                    <td th:text="${wijziging.type()?.omschrijving}"></td>
+                    <td th:replace="~{this :: waarde(waarde=${wijziging.oldValue()})}"></td>
+                    <td th:replace="~{this :: waarde(waarde=${wijziging.newValue()})}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.explanation()}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.acceptedOn() != null ? #temporals.format(aanvraag.acceptedOn(), 'dd/MM/yyyy HH:mm') : ''}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}" th:text="${aanvraag.acceptanceMessage()}"></td>
+                    <td th:if="${rij.first}" th:rowspan="${rij.size}">
+                        <a th:if="${aanvraag.heeftAttest()}"
+                           th:href="@{/dossier/{id}/wijzigingsaanvragen/{aanvraagId}/attest(id=${id},aanvraagId=${aanvraag.id()})}"
+                           target="_blank">Download attest</a>
+                        <div th:if="${aanvraag.isOpen()}">
+                            <label>
+                                Boodschap (optioneel)
+                                <input type="text" th:id="'wijzigingsaanvraag-boodschap-' + ${aanvraag.id()}"/>
+                            </label>
+                            <button th:onclick="aanvaardWijzigingsaanvraag([[${id}]], [[${aanvraag.id()}]], [[${@globalVariables.frontedBaseUrl}]]);">
+                                Aanvaard aanvraag
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
             </tbody>
         </table>
         <span id="wijzigingsaanvraag-error" class="error"></span>
@@ -52,8 +58,10 @@
     <td th:fragment="waarde(waarde)">
         <span th:if="${waarde?.dateTime() != null}"
               th:text="${#temporals.format(waarde.dateTime(), 'dd/MM/yyyy HH:mm')}"></span>
-        <div th:with="plaats=${waarde?.placeOfDeath()}" th:if="${plaats != null}">
+        <span th:if="${waarde != null and waarde.dateTime() == null and waarde.placeOfDeath() == null}">Niet gekend</span>
+        <div th:if="${waarde?.placeOfDeath() != null}" th:with="plaats=${waarde.placeOfDeath()}">
             <div th:if="${plaats.type()}" th:text="${plaats.type()}"></div>
+            <div th:if="${plaats.hospitalName()}" th:text="${plaats.hospitalName()}"></div>
             <div th:if="${plaats.descriptionText()}" th:text="${plaats.descriptionText()}"></div>
             <div th:if="${plaats.address()}" th:text="${plaats.address().formatted()}"></div>
         </div>

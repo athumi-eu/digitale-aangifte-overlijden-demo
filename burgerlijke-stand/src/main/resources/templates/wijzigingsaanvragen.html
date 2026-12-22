@@ -40,7 +40,7 @@
     <table>
         <tr>
             <th>Dossiernummer</th>
-            <th>Type</th>
+            <th>Wijzigingen</th>
             <th>Status</th>
             <th>Toelichting arts</th>
             <th>Ingediend door</th>
@@ -51,7 +51,9 @@
         </tr>
         <tr th:each="aanvraag : ${wijzigingsaanvragen}">
             <td th:text="${aanvraag.caseNumber()}"></td>
-            <td th:text="${aanvraag.type()?.omschrijving}"></td>
+            <td>
+                <div th:each="wijziging : ${aanvraag.changes()}" th:text="${wijziging.type()?.omschrijving}"></div>
+            </td>
             <td th:text="${aanvraag.status()?.omschrijving}"></td>
             <td th:text="${aanvraag.explanation()}"></td>
             <td th:text="${aanvraag.submittedBy() != null ? aanvraag.submittedBy().firstName() + ' ' + aanvraag.submittedBy().lastName() + ' (' + aanvraag.submittedBy().nihiiNumber() + ')' : ''}"></td>

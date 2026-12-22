@@ -18,6 +18,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.springframework.http.MediaType.MULTIPART_FORM_DATA;
 
@@ -73,6 +74,22 @@ public class FileDao {
                 .uri(daoServiceUrl + "/burgerlijke-stand/v1/dossiers/{dossierId}/aktes/{type}", id, type)
                 .retrieve()
                 .toEntity(byte[].class).getBody();
+    }
+
+    @GetMapping(value = "/dossier/{dossierId}/wijzigingsaanvragen/{wijzigingsaanvraagId}/attest")
+    @ResponseBody
+    public ResponseEntity<byte[]> downloadWijzigingsattest(@PathVariable String dossierId, @PathVariable UUID wijzigingsaanvraagId, @SessionAttribute String kbonummer) {
+        ResponseEntity<byte[]> entity = securedWebClient
+                .getRestClient(kbonummer)
+                .get()
+                .uri(daoServiceUrl + "/burgerlijke-stand/v1/dossiers/{dossierId}/change-requests/{wijzigingsaanvraagId}/certificate", dossierId, wijzigingsaanvraagId)
+                .accept(MediaType.APPLICATION_PDF)
+                .retrieve()
+                .toEntity(byte[].class);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .headers(headers -> headers.setContentDisposition(entity.getHeaders().getContentDisposition()))
+                .body(entity.getBody());
     }
 
     @PostMapping("/toestemming/upload")
